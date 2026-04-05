@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&amp;family=DM+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    * { box-sizing: border-box; }
+    .portfolio-scroll { height: 100%; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; }
+    
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes slideRight {
+      from { opacity: 0; transform: translateX(-60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(2deg); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.8; }
+    }
+    
+    .anim-fade-up { opacity: 0; }
+    .anim-fade-up.visible { animation: fadeUp 0.8s ease forwards; }
+    .anim-scale-in { opacity: 0; }
+    .anim-scale-in.visible { animation: scaleIn 0.7s ease forwards; }
+    .anim-slide-right { opacity: 0; }
+    .anim-slide-right.visible { animation: slideRight 0.7s ease forwards; }
+    
+    .project-card {
+      transition: transform 0.4s cubic-bezier(0.23,1,0.32,1), box-shadow 0.4s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+    
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    
+    .skill-bar-fill {
+      transition: width 1.2s cubic-bezier(0.23,1,0.32,1);
+    }
+    
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    
+    .glow-dot {
+      animation: pulse-glow 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="portfolio-scroll w-full" style="background-color: #0a0a0f; color: #e8e4df; font-family: 'DM Sans', sans-serif;"><!-- Nav -->
+   <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500" style="background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(232,228,223,0.06);">
+    <div class="max-w-6xl mx-auto flex justify-between items-center px-6 py-4"><a href="#hero" id="nav-name" class="text-xl font-bold" style="font-family: 'Syne', sans-serif; color: #f4a261;">AC</a>
+     <div class="flex gap-8 text-sm tracking-wide"><a href="#work" class="nav-link" style="color: #e8e4df;">Work</a> <a href="#about" class="nav-link" style="color: #e8e4df;">About</a> <a href="#contact" class="nav-link" style="color: #e8e4df;">Contact</a>
+     </div>
+    </div>
+   </nav><!-- Hero -->
+   <section id="hero" class="relative flex items-center justify-center px-6" style="min-height: 100%; overflow: hidden;">
+    <div class="floating-shape glow-dot" style="width:300px;height:300px;top:10%;left:-5%;background:radial-gradient(circle,rgba(244,162,97,0.15),transparent 70%);animation-delay:0s;"></div>
+    <div class="floating-shape glow-dot" style="width:200px;height:200px;bottom:15%;right:5%;background:radial-gradient(circle,rgba(244,162,97,0.1),transparent 70%);animation-delay:2s;"></div>
+    <div class="text-center max-w-3xl relative z-10">
+     <p class="anim-fade-up text-sm tracking-[0.3em] uppercase mb-6" style="color: #f4a261; animation-delay: 0.1s;">Portfolio</p>
+     <h1 id="hero-name" class="anim-fade-up text-5xl sm:text-7xl md:text-8xl font-extrabold leading-none mb-6" style="font-family: 'Syne', sans-serif; color: #e8e4df; animation-delay: 0.3s;">Alex Chen</h1>
+     <p id="hero-tagline" class="anim-fade-up text-lg sm:text-xl mb-10" style="color: rgba(232,228,223,0.6); animation-delay: 0.5s;">Digital Designer &amp; Creative Developer</p><a href="#work" class="anim-fade-up inline-flex items-center gap-2 px-8 py-3 rounded-full text-sm font-semibold transition-all duration-300 hover:scale-105" style="background: #f4a261; color: #0a0a0f; animation-delay: 0.7s;"> View Work <i data-lucide="arrow-down" style="width:16px;height:16px;"></i> </a>
+    </div>
+   </section><!-- Work -->
+   <section id="work" class="px-6 py-24">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="anim-slide-right text-4xl sm:text-5xl font-bold mb-4" style="font-family: 'Syne', sans-serif; color: #e8e4df;">Selected Work</h2>
+     <p class="anim-fade-up text-base mb-16" style="color: rgba(232,228,223,0.5);">A collection of recent projects</p>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-grid">
+     </div>
+    </div>
+   </section><!-- About -->
+   <section id="about" class="px-6 py-24">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+     <div>
+      <h2 class="anim-slide-right text-4xl sm:text-5xl font-bold mb-8" style="font-family: 'Syne', sans-serif; color: #e8e4df;">About</h2>
+      <p id="about-text" class="anim-fade-up text-base leading-relaxed mb-8" style="color: rgba(232,228,223,0.7);">I craft digital experiences that blend clean aesthetics with intuitive interaction. With 8+ years in design and development, I focus on creating work that feels both purposeful and delightful.</p>
+      <div class="anim-fade-up flex flex-wrap gap-3" id="tags-container">
+      </div>
+     </div>
+     <div class="anim-scale-in" id="skills-container">
+      <h3 class="text-lg font-semibold mb-8" style="font-family: 'Syne', sans-serif; color: #f4a261;">Expertise</h3>
+     </div>
+    </div>
+   </section><!-- Contact -->
+   <section id="contact" class="px-6 py-24 text-center">
+    <div class="max-w-2xl mx-auto">
+     <h2 class="anim-fade-up text-4xl sm:text-5xl font-bold mb-6" style="font-family: 'Syne', sans-serif; color: #e8e4df;">Let's Connect</h2>
+     <p class="anim-fade-up text-base mb-10" style="color: rgba(232,228,223,0.5);">Have a project in mind? I'd love to hear about it.</p><a id="contact-link" href="mailto:hello@alexchen.dev" class="anim-scale-in inline-flex items-center gap-3 px-10 py-4 rounded-full text-lg font-semibold transition-all duration-300 hover:scale-105" style="background: #f4a261; color: #0a0a0f;"> <i data-lucide="mail" style="width:20px;height:20px;"></i> <span id="contact-email-text">hello@alexchen.dev</span> </a>
+     <div class="flex justify-center gap-6 mt-12"><button class="p-3 rounded-full transition-all duration-300 hover:scale-110" style="background: rgba(232,228,223,0.08); color: #e8e4df;" aria-label="GitHub"><i data-lucide="github" style="width:20px;height:20px;"></i></button> <button class="p-3 rounded-full transition-all duration-300 hover:scale-110" style="background: rgba(232,228,223,0.08); color: #e8e4df;" aria-label="LinkedIn"><i data-lucide="linkedin" style="width:20px;height:20px;"></i></button> <button class="p-3 rounded-full transition-all duration-300 hover:scale-110" style="background: rgba(232,228,223,0.08); color: #e8e4df;" aria-label="Twitter"><i data-lucide="twitter" style="width:20px;height:20px;"></i></button>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="px-6 py-8 text-center text-sm" style="color: rgba(232,228,223,0.3); border-top: 1px solid rgba(232,228,223,0.06);">
+    © 2025 Alex Chen. Crafted with care.
+   </footer>
+  </div>
+  <script>
+  const projects = [
+    { title: "Lumina App", category: "UI/UX Design", desc: "A mindfulness app with ambient visuals and gentle interactions", gradient: "linear-gradient(135deg, #2a1a3e, #1a2a4e)" },
+    { title: "Terraform Studio", category: "Web Development", desc: "Creative agency website with 3D elements and scroll-driven narrative", gradient: "linear-gradient(135deg, #1a2a2e, #0a1a1e)" },
+    { title: "Pulse Dashboard", category: "Product Design", desc: "Real-time analytics platform with data visualization focus", gradient: "linear-gradient(135deg, #2a2a1e, #1a1a0e)" },
+    { title: "Echo Brand", category: "Branding", desc: "Complete identity system for an audio technology startup", gradient: "linear-gradient(135deg, #1e1a2a, #0e0a1a)" }
+  ];
+
+  const skills = [
+    { name: "UI/UX Design", pct: 95 },
+    { name: "Frontend Development", pct: 90 },
+    { name: "Branding & Identity", pct: 85 },
+    { name: "Motion Design", pct: 80 },
+    { name: "Creative Strategy", pct: 75 }
+  ];
+
+  const tags = ["Figma", "React", "Three.js", "After Effects", "Blender", "TypeScript"];
+
+  // Populate projects
+  const grid = document.getElementById('projects-grid');
+  projects.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'project-card anim-scale-in rounded-2xl overflow-hidden cursor-pointer';
+    card.style.cssText = `background: ${p.gradient}; border: 1px solid rgba(232,228,223,0.06); animation-delay: ${i * 0.15}s;`;
+    card.innerHTML = `
+      <div class="p-8 flex flex-col" style="min-height: 320px;">
+        <span class="text-xs tracking-[0.2em] uppercase mb-3" style="color: #f4a261;">${p.category}</span>
+        <h3 class="text-2xl font-bold mb-3" style="font-family: 'Syne', sans-serif; color: #e8e4df;">${p.title}</h3>
+        <p class="text-sm mb-auto" style="color: rgba(232,228,223,0.5);">${p.desc}</p>
+        <div class="flex items-center gap-2 mt-6 text-sm font-medium" style="color: #f4a261;">
+          View Project <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  // Populate skills
+  const sc = document.getElementById('skills-container');
+  skills.forEach((s, i) => {
+    const d = document.createElement('div');
+    d.className = 'mb-6';
+    d.innerHTML = `
+      <div class="flex justify-between text-sm mb-2">
+        <span style="color: #e8e4df;">${s.name}</span>
+        <span style="color: rgba(232,228,223,0.4);">${s.pct}%</span>
+      </div>
+      <div class="h-1.5 rounded-full" style="background: rgba(232,228,223,0.08);">
+        <div class="skill-bar-fill h-full rounded-full" data-width="${s.pct}" style="width: 0%; background: #f4a261;"></div>
+      </div>`;
+    sc.appendChild(d);
+  });
+
+  // Populate tags
+  const tc = document.getElementById('tags-container');
+  tags.forEach(t => {
+    const tag = document.createElement('span');
+    tag.className = 'px-4 py-2 rounded-full text-xs font-medium';
+    tag.style.cssText = 'background: rgba(232,228,223,0.06); color: rgba(232,228,223,0.7); border: 1px solid rgba(232,228,223,0.08);';
+    tag.textContent = t;
+    tc.appendChild(tag);
+  });
+
+  // Intersection observer for animations
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // Animate skill bars
+        e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 300);
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.anim-fade-up, .anim-scale-in, .anim-slide-right').forEach(el => obs.observe(el));
+
+  // Nav links style
+  document.querySelectorAll('.nav-link').forEach(l => {
+    l.style.setProperty('--link-color', '#f4a261');
+    l.querySelector(':after') || (l.style.cssText += '');
+  });
+  const style = document.createElement('style');
+  style.textContent = '.nav-link:hover { color: #f4a261 !important; } .nav-link::after { background: #f4a261; }';
+  document.head.appendChild(style);
+
+  lucide.createIcons();
+
+  // Element SDK
+  const defaultConfig = {
+    hero_name: "Alex Chen",
+    hero_tagline: "Digital Designer & Creative Developer",
+    about_text: "I craft digital experiences that blend clean aesthetics with intuitive interaction. With 8+ years in design and development, I focus on creating work that feels both purposeful and delightful.",
+    contact_email: "hello@alexchen.dev",
+    background_color: "#0a0a0f",
+    surface_color: "#1a1a2e",
+    text_color: "#e8e4df",
+    accent_color: "#f4a261",
+    secondary_action_color: "#6b7280",
+    font_family: "Syne",
+    font_size: 16
+  };
+
+  function applyConfig(config) {
+    const c = { ...defaultConfig, ...config };
+    const app = document.getElementById('app');
+    app.style.backgroundColor = c.background_color;
+    app.style.color = c.text_color;
+
+    document.getElementById('hero-name').textContent = c.hero_name;
+    document.getElementById('hero-tagline').textContent = c.hero_tagline;
+    document.getElementById('about-text').textContent = c.about_text;
+    document.getElementById('contact-email-text').textContent = c.contact_email;
+    document.getElementById('contact-link').href = 'mailto:' + c.contact_email;
+    document.getElementById('nav-name').style.color = c.accent_color;
+
+    // Font
+    const ff = c.font_family + ", sans-serif";
+    document.querySelectorAll('[style*="font-family"]').forEach(el => {
+      if (el.style.fontFamily.includes('Syne') || el.style.fontFamily.includes(defaultConfig.font_family)) {
+        el.style.fontFamily = ff;
+      }
+    });
+    document.querySelectorAll('h1,h2,h3').forEach(el => el.style.fontFamily = ff);
+
+    // Font size
+    const base = c.font_size;
+    document.getElementById('hero-name').style.fontSize = '';
+    document.getElementById('about-text').style.fontSize = base + 'px';
+    document.getElementById('hero-tagline').style.fontSize = (base * 1.25) + 'px';
+
+    // Colors
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.style.borderColor = c.text_color + '10';
+    });
+
+    // Accent color updates
+    const accentEls = document.querySelectorAll(`[style*="${defaultConfig.accent_color}"], [style*="f4a261"]`);
+    document.querySelectorAll('.skill-bar-fill').forEach(b => b.style.background = c.accent_color);
+    document.querySelectorAll('a[style*="background"]').forEach(a => {
+      if (a.classList.contains('anim-scale-in') || a.classList.contains('anim-fade-up')) {
+        if (a.style.background && !a.style.background.includes('rgba')) {
+          a.style.background = c.accent_color;
+          a.style.color = c.background_color;
+        }
+      }
+    });
+
+    // Update accent text
+    const dynamicStyle = document.getElementById('dynamic-accent-style') || (() => {
+      const s = document.createElement('style');
+      s.id = 'dynamic-accent-style';
+      document.head.appendChild(s);
+      return s;
+    })();
+    dynamicStyle.textContent = `.nav-link:hover { color: ${c.accent_color} !important; } .nav-link::after { background: ${c.accent_color}; }`;
+  }
+
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => applyConfig(config),
+    mapToCapabilities: (config) => ({
+      recolorables: [
+        { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+        { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+        { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+        { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } },
+        { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+      ],
+      borderables: [],
+      fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+      fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ["hero_name", config.hero_name || defaultConfig.hero_name],
+      ["hero_tagline", config.hero_tagline || defaultConfig.hero_tagline],
+      ["about_text", config.about_text || defaultConfig.about_text],
+      ["contact_email", config.contact_email || defaultConfig.contact_email]
+    ])
+  });
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e7457aea03bd05c',t:'MTc3NTM0Nzk2MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
